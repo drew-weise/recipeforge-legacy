@@ -16,14 +16,12 @@ import java.util.Map;
 @Path("/user")
 public class UserResource {
 
-    private final GenericDao<User> userDao =
-            new GenericDao<>(User.class);
+    private final GenericDao<User> userDao = new GenericDao<>(User.class);
 
     @POST
     @Path("/sync")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response syncUser(
-            @Context HttpServletRequest request) {
+    public Response syncUser(@Context HttpServletRequest request) {
 
         String email = getSessionEmail(request);
 
@@ -55,8 +53,7 @@ public class UserResource {
     }
 
     private User findOrCreateUser(String email) {
-        List<User> matchingUsers =
-                userDao.getByPropertyEqual("email", email);
+        List<User> matchingUsers = userDao.getByPropertyEqual("email", email);
 
         if (!matchingUsers.isEmpty()) {
             return matchingUsers.get(0);
